@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+drone_env/
+.venv/
+
+# Compiled C++ engine (build with: g++ -O2 -o mock_sniffer mock_sniffer.cpp -lyaml-cpp)
+Phase_2_Advanced_3D/mock_sniffer
+
+# Generated scan output (re-created on every run)
+Phase_2_Advanced_3D/scan_results_*
+
+# Local / editor
+.env
+.DS_Store
+.vscode/
+.idea/

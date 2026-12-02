@@ -138,6 +138,8 @@ int main() {
             continue; 
         }
 
+        std::string response = "";
+
         // Check distance to ALL active APs simultaneously
         for (const auto& pair : active_aps) {
             const RogueAP& ap = pair.second;
@@ -155,8 +157,18 @@ int main() {
                 logfile << current_lat << "," << current_lon << "," << current_alt << "," 
                         << dist_3d << "," << rssi << "," << ap.mac_address << "\n";
                 logfile.flush(); 
+
+                if (!response.empty()) {
+                    response += ";";
+                }
+                response += ap.mac_address + ":" + std::to_string(rssi);
             }
         }
+
+        if (response.empty()) {
+            response = "NO_APS";
+        }
+        sendto(sockfd, response.c_str(), response.length(), 0, (struct sockaddr *)&client_addr, len);
     }
 
     close(sockfd);

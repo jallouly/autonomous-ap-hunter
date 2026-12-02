@@ -1,0 +1,8 @@
+mavsdk<4
+numpy
+scipy
+pandas
+plotly
+matplotlib
+pyyaml
+pytest
